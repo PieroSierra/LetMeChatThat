@@ -1,0 +1,3 @@
+When opened, asks for a query like "Why is the sky blue?" then generates a URL you can send to a friend.
+
+The URL will simulate the ChatGPT website, move the mouse to the search box, type your query and press enter -- at which point it will navigate to chatGPT.com with the query as param.
