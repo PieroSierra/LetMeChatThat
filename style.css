@@ -1,0 +1,504 @@
+:root {
+    color-scheme: light dark;
+    /* Dark Mode (Default) */
+    --bg-color: #212121;
+    --text-primary: #ececf1;
+    --text-secondary: #b4b4b4;
+    --input-bg: #2f2f2f;
+    --input-shadow: none;
+    --border-color: #424242;
+    --btn-hover: #2f2f2f;
+    --pill-bg: transparent;
+    --pill-hover: #424242;
+    --pill-border: #424242;
+    --send-btn-bg: #3c3c3c;
+    /* Disabled/Hidden state placeholder */
+    --send-btn-color: #8e8ea0;
+    --send-btn-active-bg: white;
+    --send-btn-active-color: black;
+    --overlay-bg: rgba(0, 0, 0, 0.8);
+    --generator-bg: #2d2d2d;
+    --generator-input-bg: #1e1e1e;
+    --generator-text: white;
+    --link-bg: #000;
+    --link-color: #0f0;
+    --mouse-fill: black;
+    --mouse-stroke: white;
+
+    /* Header Buttons Dark Mode */
+    --header-login-bg: #2f2f2f;
+    --header-login-color: white;
+    --header-signup-bg: transparent;
+    --header-signup-color: white;
+    --header-signup-border: #424242;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        /* Light Mode */
+        --bg-color: #ffffff;
+        --text-primary: #0d0d0d;
+        --text-secondary: #676767;
+        --input-bg: #ffffff;
+        --input-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        --border-color: #e5e5e5;
+        --btn-hover: #ececf1;
+        --pill-bg: transparent;
+        --pill-hover: #f9f9f9;
+        --pill-border: #e5e5e5;
+
+        --send-btn-bg: transparent;
+        --send-btn-color: #e5e5e5;
+        --send-btn-active-bg: black;
+        --send-btn-active-color: white;
+
+        --overlay-bg: rgba(255, 255, 255, 0.8);
+        --generator-bg: #ffffff;
+        --generator-input-bg: #f4f4f5;
+        --generator-text: #0d0d0d;
+        --link-bg: #f4f4f5;
+        --link-color: #10a37f;
+        --mouse-fill: white;
+        --mouse-stroke: black;
+
+        /* Header Buttons Light Mode */
+        --header-login-bg: black;
+        --header-login-color: white;
+        --header-signup-bg: white;
+        --header-signup-color: black;
+        --header-signup-border: #e5e5e5;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    font-size: 16px;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+/* Header */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.logo-container:hover {
+    background-color: var(--btn-hover);
+}
+
+.header-logo {
+    width: 24px;
+    height: 24px;
+    /* Default is dark mode in this CSS structure, so we need white logo. 
+       Assuming SVG is black, we invert it. */
+    filter: invert(1);
+}
+
+@media (prefers-color-scheme: light) {
+    .header-logo {
+        filter: none;
+        /* Black logo for light mode */
+    }
+}
+
+.header-title {
+    color: var(--text-secondary);
+}
+
+.chevron-down {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btn-login,
+.btn-signup {
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-login {
+    background-color: var(--header-login-bg);
+    color: var(--header-login-color);
+    border: none;
+}
+
+.btn-login:hover {
+    opacity: 0.8;
+}
+
+.btn-signup {
+    background-color: var(--header-signup-bg);
+    color: var(--header-signup-color);
+    border: 1px solid var(--header-signup-border);
+}
+
+.btn-signup:hover {
+    background-color: var(--btn-hover);
+}
+
+.help-icon {
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Main Chat Interface */
+.chat-interface {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 100%;
+    padding-bottom: 2rem;
+    /* Space for footer */
+}
+
+.center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 48rem;
+    padding: 0 1rem;
+}
+
+.greeting-area {
+    margin-bottom: 2.5rem;
+}
+
+.greeting-area h1 {
+    font-size: 2rem;
+    /* Bigger */
+    font-weight: 500;
+    /* Not bold */
+    color: var(--text-primary);
+}
+
+/* Input Area */
+.input-area-container {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.input-box-wrapper {
+    width: 100%;
+}
+
+.input-box {
+    background-color: var(--input-bg);
+    border-radius: 1.5rem;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: 1px solid var(--border-color);
+    /* Gray edge */
+    box-shadow: var(--input-shadow);
+}
+
+.input-top {
+    padding: 0 0.5rem;
+}
+
+#search-input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1.125rem;
+    /* Slightly bigger text */
+    line-height: 1.5;
+    width: 100%;
+    resize: none;
+    outline: none;
+    max-height: 200px;
+    padding: 0.5rem 0;
+}
+
+#search-input::placeholder {
+    color: #8e8ea0;
+}
+
+.input-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 40px;
+}
+
+.input-actions-left {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input-actions-right {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.action-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    background-color: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--text-secondary);
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.action-pill:hover {
+    background-color: var(--pill-hover);
+}
+
+.action-pill.icon-only {
+    border: none;
+    background-color: transparent;
+}
+
+.action-pill.icon-only:hover {
+    background-color: var(--pill-hover);
+}
+
+.send-button {
+    background: var(--send-btn-active-bg);
+    border: none;
+    color: var(--send-btn-active-color);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    /* Hidden by default via JS, but flex when shown */
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    opacity: 0;
+    /* Hidden initially */
+    pointer-events: none;
+    transform: scale(0.8);
+}
+
+.send-button.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.footer-container {
+    position: absolute;
+    bottom: 1rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #9b9b9b;
+    line-height: 1.4;
+}
+
+.footer-text a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+/* Generator Overlay */
+#generator-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--overlay-bg);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.generator-content {
+    background-color: var(--generator-bg);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    color: var(--generator-text);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.generator-content h2 {
+    margin-bottom: 1rem;
+}
+
+.generator-input-group {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+#generator-input {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--generator-input-bg);
+    color: var(--generator-text);
+    font-size: 1rem;
+}
+
+#generate-btn,
+#copy-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: black;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    #generate-btn,
+    #copy-btn {
+        background-color: white;
+        color: black;
+    }
+}
+
+#generate-btn:hover,
+#copy-btn:hover {
+    opacity: 0.9;
+}
+
+#result-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+#result-link {
+    width: 100%;
+    padding: 0.5rem;
+    background-color: var(--link-bg);
+    border: 1px solid var(--border-color);
+    color: var(--link-color);
+    font-family: monospace;
+    border-radius: 0.25rem;
+}
+
+#preview-link {
+    color: var(--text-primary);
+    text-decoration: underline;
+    font-size: 0.9rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Fake Mouse */
+.mouse-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+    transition: transform 0.1s linear;
+}
+
+.mouse-cursor path {
+    fill: var(--mouse-fill);
+    stroke: var(--mouse-stroke);
+}
+
+.mouse-cursor svg {
+    transition: transform 0.1s ease-out;
+    transform-origin: top left;
+}
+
+.mouse-cursor.clicking svg {
+    transform: scale(0.8);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-left {
+        display: flex;
+    }
+}
